@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trance generator</title>
+<meta name="description" content="A late-90s trance generator that composes and plays a new track in your browser, 4 to 10 minutes long, with over 750 built-in sounds and room for your own.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
+<style>
+/* A late-90s trance CD sleeve crossed with a desktop music player */
+:root{color-scheme:dark;--bg:#060f45;--deep:#030828;--panel:#0b1a66;--line:rgba(170,200,255,.22);--ink:#eef3ff;--mute:#b3c1ec;--ice:#8ff0ff;--pink:#ff6bd6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Michroma,Barlow,sans-serif;font-weight:400}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:32px;width:140px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ice) var(--v,50%),rgba(255,255,255,.2) var(--v,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ice) var(--v,50%),rgba(255,255,255,.2) var(--v,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(143,240,255,.3)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(143,240,255,.3)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hd"><style>
+.hd{padding-bottom:14px}
+.hd .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 28px}
+.hd h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.1}
+.hd p{margin:0;color:var(--mute);max-width:52ch}
+</style><div class="wrap"><h1>Trance generator</h1><p>A new late-90s anthem every time, composed and played live in your browser. Every track runs between 4 and 10 minutes.</p></div></header>
+
+<main class="band dk"><style>
+.dk{padding-top:4px}
+.deck{position:relative;height:clamp(340px,46vw,540px);border-radius:18px;overflow:hidden;background:#0a1f9a;box-shadow:inset 0 0 0 1px var(--line)}
+.deck canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.meta{position:absolute;left:clamp(16px,3vw,36px);top:clamp(16px,3vw,32px);right:16px;pointer-events:none}
+.artist{font-size:clamp(15px,1.8vw,20px);font-weight:600;color:var(--ice);text-shadow:0 2px 10px rgba(0,6,60,.9)}
+.ttl{font-family:Michroma,sans-serif;font-size:clamp(22px,3.9vw,46px);line-height:1.1;margin:6px 0 8px;max-width:15ch;text-wrap:balance;background:linear-gradient(180deg,#fff 0%,#e8efff 44%,#7d98e4 50%,#fff 58%,#bff6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,8,70,.75)) drop-shadow(0 0 14px rgba(0,10,80,.6))}
+.mix{color:#dfe7ff;font-size:15px;text-shadow:0 2px 10px rgba(0,6,60,.9)}
+.facts{position:absolute;left:clamp(16px,3vw,36px);bottom:14px;right:150px;display:flex;flex-wrap:wrap;gap:6px}
+.facts span{font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(3,8,40,.62);border:1px solid var(--line);white-space:nowrap}
+.now{position:absolute;right:clamp(16px,3vw,36px);bottom:12px;text-align:right;font-size:13px;color:#dfe7ff;text-shadow:0 2px 8px #030828}
+.now b{display:block;font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(16px,2vw,21px);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:16px 0 18px}
+.play{width:62px;height:62px;flex:none;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff,#d7e0f8 40%,#7a90d0 72%,#e6ecff);box-shadow:0 4px 22px rgba(90,150,255,.5)}
+.play:active{transform:scale(.96)}
+.play svg{width:26px;height:26px;fill:#0a1c8a}
+.btn{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.07);cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.pri{background:var(--ice);color:#04103f;border-color:transparent}
+.btn.pri:hover{background:#c4f8ff}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--pink)}
+.st{color:var(--ice);font-size:15px}
+.vol{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--mute)}
+.arrw{position:relative}
+.arr{display:flex;align-items:flex-end;height:96px;cursor:pointer;border-bottom:1px solid var(--line);position:relative}
+.blk{display:flex;align-items:flex-end;gap:1px;height:100%;border-right:2px solid var(--bg)}
+.blk i{flex:1;border-radius:3px 3px 0 0}
+.labs{display:flex;height:22px;font-size:13px;font-weight:600;color:var(--mute)}
+.labs span{overflow:hidden;white-space:nowrap;padding-right:8px}
+.played{position:absolute;left:0;top:0;bottom:0;background:rgba(3,8,40,.42);pointer-events:none}
+.ph{position:absolute;top:-8px;bottom:0;width:2px;margin-left:-1px;background:var(--pink);box-shadow:0 0 10px var(--pink);pointer-events:none}
+.axis{position:relative;height:24px;font-size:13px;color:var(--mute)}
+.axis span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}
+.chords{color:var(--mute);margin:6px 0 0}
+.chords b{color:var(--ink);font-weight:600}
+@media(max-width:600px){.vol{margin-left:0;width:100%}.vol input{flex:1}.facts{right:16px;bottom:62px}.now{bottom:12px}}
+</style><div class="wrap">
+ <div class="deck" id="deck">
+  <canvas id="viz" aria-hidden="true"></canvas>
+  <div class="meta"><div class="artist" id="artist"></div><div class="ttl" id="title"></div><div class="mix" id="mix"></div></div>
+  <div class="facts" id="facts"></div>
+  <div class="now"><span id="sec">Ready</span><b id="clock">0:00 / 0:00</b></div>
+ </div>
+ <div class="tr">
+  <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="picon"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+  <button class="btn pri" id="next">New track</button>
+  <label class="chk"><input type="checkbox" id="cont"> Continuous mix</label>
+  <span class="st" id="status" role="status"></span>
+  <label class="vol" for="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.01"></label>
+ </div>
+ <div class="labs" id="labs" aria-hidden="true"></div>
+ <div class="arrw">
+  <div class="arr" id="arr" tabindex="0" role="slider" aria-label="Arrangement: click or use arrow keys to jump" aria-valuemin="0"></div>
+  <div class="played" id="played"></div><div class="ph" id="ph"></div>
+ </div>
+ <div class="axis" id="axis"></div>
+ <p class="chords" id="chords"></p>
+ <p class="chords" id="plan"></p>
+</div></main>
+
+<section class="band pn"><style>
+.pn{padding-top:8px}
+.pn .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:980px){.pn .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pn .wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px}
+.panel h2{font-size:15px;margin:0 0 6px}
+.panel>p{margin:0 0 4px;color:var(--mute);font-size:15px}
+.lab{font-size:15px;color:var(--mute);margin:14px 0 6px;display:flex;justify-content:space-between;gap:8px}
+.lab output{color:var(--ink);font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;min-width:44px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px}
+.chip:hover{background:rgba(255,255,255,.08)}
+.chip[aria-pressed=true]{background:var(--ice);color:#04103f;border-color:transparent;font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.row input[type=range]{flex:1 1 160px}
+.gen{margin-top:16px;width:100%}
+.mx{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) 44px;gap:4px 12px;align-items:center;margin-top:10px}
+.mx label{font-size:15px;white-space:nowrap}
+.mx input[type=range]{width:100%}
+.mute{width:44px;height:38px;border-radius:9px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;font-weight:600}
+.mute[aria-pressed=true]{background:var(--pink);color:#2a0020;border-color:transparent}
+.code{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.code output{flex:1 1 170px;font-family:Michroma,sans-serif;font-size:15px;padding:11px 12px;border-radius:10px;background:var(--deep);border:1px solid var(--line);white-space:nowrap;overflow-x:auto;user-select:all}
+.load{display:flex;gap:8px;margin-top:8px}
+.load input{flex:1;min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);text-transform:uppercase}
+.msg{font-size:14px;color:var(--ice);min-height:1.5em;margin:6px 0 0}
+.crate{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;max-height:300px;overflow:auto}
+.crate button{width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:10px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}
+.crate button:hover{background:rgba(255,255,255,.07)}
+.crate button.cur{background:rgba(143,240,255,.14)}
+.crate b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crate small{color:var(--mute);font-size:13px;white-space:nowrap}
+.empty{color:var(--mute);font-size:15px;padding:6px 0}
+</style><div class="wrap">
+ <div class="panel">
+  <h2>Next track</h2>
+  <p>These settings shape the next tune you generate.</p>
+  <div class="lab">Mood</div>
+  <div class="chips" id="moods"></div>
+  <div class="lab">Length</div>
+  <div class="chips" id="lens"></div>
+  <div class="lab"><span>Tempo</span><output id="bpmv"></output></div>
+  <div class="row"><input type="range" id="bpm" min="124" max="152" step="1" aria-label="Tempo in BPM"><label class="chk"><input type="checkbox" id="lock"> Lock tempo</label></div>
+  <button class="btn pri gen" id="gen">Generate with these settings</button>
+ </div>
+ <div class="panel">
+  <h2>Mixer</h2>
+  <p>Ride the faders live, or mute a part to hear what's underneath.</p>
+  <div class="mx" id="mixer"></div>
+ </div>
+ <div class="panel">
+  <h2>Track code</h2>
+  <p>Same code, same tune. Copy it to keep a track you love.</p>
+  <div class="code"><output id="code"></output><button class="btn" id="copy">Copy</button></div>
+  <form class="load" id="loadf"><input id="loadi" aria-label="Paste a track code" placeholder="Paste a code" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Load</button></form>
+  <p class="msg" id="msg" role="status"></p>
+  <h2 style="margin-top:10px">Crate</h2>
+  <ul class="crate" id="crate"></ul>
+ </div>
+</div></section>
+
+<section class="band smp" id="samples"><style>
+.smp{padding-top:8px}
+.smh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 28px;margin-bottom:14px}
+.smh h2{font-size:clamp(20px,2.4vw,26px);margin:0;line-height:1.15}
+.smh p{margin:0;color:var(--mute);max-width:72ch}
+.dz{border:2px dashed rgba(143,240,255,.45);border-radius:16px;padding:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:linear-gradient(180deg,#0e2280,#0b1a66)}
+.dz.over{border-color:var(--pink);background:#1b2183}
+.dz p{margin:0;color:var(--mute);flex:1 1 220px}
+.dz .bts{display:flex;flex-wrap:wrap;gap:8px}
+label.btn{display:inline-flex;align-items:center;position:relative}
+label.btn input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+label.btn:focus-within{outline:2px solid var(--ice);outline-offset:2px}
+.lbar{height:5px;border-radius:5px;background:rgba(255,255,255,.14);margin-top:12px;overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--ice);transition:width .2s}
+.smg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px;margin-top:12px;align-items:start}
+@media(max-width:860px){.smg{grid-template-columns:minmax(0,1fr)}}
+.uh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.uh h2{margin:0}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.use{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+.use li b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+.use li em{font-style:normal;font-size:13px;font-weight:600;color:var(--pink)}
+.use li span{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.lt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.lt input[type=search]{flex:1 1 160px;min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep)}
+.ll{list-style:none;margin:0;padding:0;max-height:620px;overflow:auto}
+.lh{font-weight:600;padding:14px 0 4px;color:var(--ice)}
+.lh span{color:var(--mute);font-weight:400}
+.lr{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;gap:0 8px;align-items:center;border-top:1px solid var(--line);padding:5px 0}
+.lr.fac{grid-template-columns:44px minmax(0,1fr) 44px auto}
+.ur{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:0 6px;align-items:center;border-top:1px solid var(--line);padding:5px 0}
+.ur:first-child{border-top:0}
+@media(min-width:861px){.use{max-height:760px;overflow:auto;scrollbar-color:rgba(143,240,255,.4) transparent}.ll{max-height:690px}}
+.use{gap:0}.use .empty{color:var(--mute)}
+.wd{color:var(--ice)!important}.wd:empty{display:none}
+.shb circle{fill:var(--panel);stroke:var(--ice)}.shb svg{stroke:var(--ice)}.shb[aria-expanded=true]{background:rgba(143,240,255,.18)}.shb[aria-expanded=true] svg{transform:none}
+.sp{grid-column:1/-1;padding:10px 2px 12px;display:grid;gap:12px}
+.sp .chips{gap:6px}.sp .chip{padding:0 11px;font-size:14px;min-height:44px}
+.sls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px 22px}
+.sl{display:grid;grid-template-columns:74px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+.sl input{width:100%;height:44px}.sl output{color:var(--ink);font-variant-numeric:tabular-nums}
+.sp .chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--mute)}
+.sp .lt{margin:0}.hint{margin:0;font-size:13.5px;color:var(--mute)}
+.cr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ice)}.cr h3{font-size:15px;margin:12px 0 4px;color:var(--ink)}.cr ul{margin:0;padding-left:18px;display:grid;gap:6px}.cr p{margin:0}
+.vr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.lr.off .ln{opacity:.5}
+.pv,.more{width:44px;height:44px;border:0;background:transparent;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.pv:hover,.more:hover{background:rgba(255,255,255,.1)}
+.pv svg{width:22px;height:22px;fill:var(--ice)}
+.more svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2.2}
+.more[aria-expanded=true] svg{transform:rotate(180deg)}
+.ln b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.3}
+.ln small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.ln em{font-style:normal;color:var(--pink)}
+.sw{position:relative;display:grid;place-items:center;width:48px;height:44px;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{width:40px;height:22px;border-radius:22px;background:rgba(255,255,255,.18);position:relative;transition:background .15s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+i{background:#2f9fe0}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--ice);outline-offset:2px}
+.lm{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 6px 10px;font-size:14px;color:var(--mute)}
+.lm label{display:flex;align-items:center;gap:8px}
+.lm select,.lm input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 8px;max-width:100%}
+.lm input[type=number]{width:92px}
+.lv{flex:1 1 170px}.lv input{flex:1}
+[hidden]{display:none!important}
+</style><div class="wrap">
+ <div class="smh"><h2>Samples</h2><p>More than 750 free sounds are built in, and they take turns so tracks keep changing. Use the sliders beside any sound to change its pitch, tone, length and more. Add your own one-shots, loops, vocals, folders or zip packs, named or not. Each one is listened to, cleaned up, then retimed and retuned to fit.</p></div>
+ <div class="dz" id="dz"><div class="bts"><label class="btn pri">Add files<input type="file" id="addf" multiple accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a,.aif,.aiff,.zip"></label><label class="btn">Add a folder<input type="file" id="addd" webkitdirectory multiple></label></div><p>Or drop files, folders or a zip anywhere on the page. They stay in this browser and are never uploaded.</p>
+  <div class="chips" id="smode" role="group" aria-label="How to use your library"><button class="chip" data-v="mine">Mine first</button><button class="chip" data-v="blend">Blend</button><button class="chip" data-v="off">Built-in only</button></div></div>
+ <div class="lbar" id="lbar" hidden><i></i></div>
+ <p class="msg" id="lmsg" role="status"></p>
+ <div class="smg">
+  <div class="panel"><div class="uh"><h2>In this track</h2><button class="btn sm" id="swap">Swap samples</button></div><ul class="use" id="uselist"></ul><div class="vr"><span>Let each track reshape the built-in sounds</span><div class="chips" id="vary" role="group" aria-label="How much each track reshapes the built-in sounds"><button class="chip" data-v="0">Off</button><button class="chip" data-v="1">A little</button><button class="chip" data-v="2">A lot</button></div><button class="btn sm" id="wclr" hidden></button></div></div>
+  <div class="panel"><div class="uh"><h2>Library</h2><div class="chips" id="shelf" role="group" aria-label="Which library to show"><button class="chip" data-v="mine">Yours</button><button class="chip" data-v="fac">Built-in</button></div></div>
+   <p id="libempty">Nothing of yours yet. A mixed bag is fine: a kick, a couple of loops, a vocal line, a single synth note.</p>
+   <div id="libbox" hidden><div class="lt"><div class="chips" id="lfil"></div><input type="search" id="lq" placeholder="Search sounds" aria-label="Search sounds"></div><ul class="ll" id="llist"></ul><div class="lt"><button class="btn sm" id="lmore" hidden></button><button class="btn sm" id="lclear">Remove all</button><button class="btn sm" id="lall" hidden></button></div></div>
+  </div>
+ </div>
+</div></section>
+
+
+<footer class="band ft"><style>
+.ft{padding-top:0;color:var(--mute);font-size:14px}
+.ft a{color:var(--ice)}
+.ft p{margin:0 0 8px;max-width:100ch}
+</style><div class="wrap"><p>Space plays and pauses, N skips to a new track, and arrow keys on the timeline jump eight bars.</p><details class="cr"><summary>Sound credits and licences</summary>
+<p>Every recording was trimmed, levelled, tuned and converted, and tracks reshape sounds further as they play. The main synth lead and the acid lines are generated live.</p>
+<h3>Used with credit</h3><ul>
+<li>Synth patches from the <a href="https://github.com/mtytel/helm">Helm</a> factory set by Cris Owl Alvarez, Matt Tytel, SF, Mikolis and Ones &amp; Zeros, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recorded note by note in <a href="https://github.com/User1362/ccby-helm-multisamples">ccby-helm-multisamples</a>.</li>
+<li>Choir, koto, sitar, flutes, music box, orchestra hits and nature sounds from FluidR3 GM by Frank Wen, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, through <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>.</li>
+<li>CP-80 and Pianet from <a href="https://github.com/sfzinstruments/GregSullivan.E-Pianos">E-Pianos</a> by Greg Sullivan, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>
+<li>Rhodes based on <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a> by Jeff Learman, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li>Tape pads by <a href="https://github.com/loopfall/pads">loopfall</a>, copyright 2025, and rave stabs, hoover, voices and drums by <a href="https://github.com/bokk3/strudel-samples">bokk3</a>, copyright 2026, both under the <a href="https://github.com/loopfall/pads/blob/HEAD/LICENSE">MIT licence</a>, provided as is without warranty.</li></ul>
+<h3>Public domain</h3><ul>
+<li><a href="https://github.com/User1362/cc0-obxf-multisamples">OB-Xf</a>, <a href="https://github.com/User1362/cc0-synth-multisamples">Surge XT</a> and <a href="https://github.com/User1362/cc0-js80p-multisamples">JS80P</a> patches, recorded note by note. Each patch maker is named beside the sound in the library.</li>
+<li>Pads, strings, brass, basses and FM pianos from <a href="https://github.com/freepats">FreePats</a>.</li>
+<li>Drums, loops, vocals and effects by Fugue State Audio, Microlag and Freesound contributors from the <a href="https://github.com/stargatedaw/stargate-sample-pack">Stargate sample pack</a>.</li>
+<li>Drum machines by <a href="https://github.com/MckAudio/MckSamplePacks">Mck Audio</a>, the <a href="https://github.com/tidalcycles/uzu-drumkit">uzu drumkit</a> by Switch Angel, Mot4i and Ludens, and <a href="https://github.com/switchangel/pad">pads</a> by Switch Angel.</li>
+<li>Hits, tabla, loops and textures from the <a href="https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples">Sonic Pi sample set</a>, and Kickmess kicks from the <a href="https://github.com/BillyDM/meadowlark-factory-library">Meadowlark factory library</a>.</li>
+<li>Bells, harp, organ, mallets and hand percussion from the <a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library</a>, and the <a href="https://github.com/sfzinstruments/SplendidGrandPiano">Splendid Grand Piano</a>.</li></ul></details></div></footer>
+
+<!-- SCRIPT -->
+</body>
+</html>
