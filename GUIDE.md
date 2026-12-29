@@ -21,7 +21,9 @@ Everything the trance generator does and how to use it. For a quick overview, se
 
 ## Getting it running
 
-The page loads its sounds as separate files, which browsers only allow from a web server. Any will do. With Python:
+Open the [live version](https://d3isui.github.io/trance-generator/). There's nothing to install.
+
+To run your own copy instead, you need a web server, because the page loads its sounds as separate files and browsers block those from disk. Any server will do. With Python:
 
 ```sh
 git clone https://github.com/d3isui/trance-generator.git
@@ -269,7 +271,7 @@ Space and N work when no button or text box is selected. If they don't respond, 
 Your settings, mixer, crate, shaped sounds and samples are all saved in this browser, at this address. That means:
 
 - They're still there when you come back, but not in another browser or on another device.
-- `localhost:8000` and `localhost:9000` count as different addresses, so keep to the same port.
+- The live version and a copy on your computer count as different addresses, so they don't share anything. So do `localhost:8000` and `localhost:9000`: keep to the same port.
 - Clearing the site's data removes them. Private windows forget them when closed.
 
 Keep your original sample files, because the page has no way to export them.
@@ -284,7 +286,7 @@ Keep your original sample files, because the page has no way to export them.
 | Your samples aren't being used | Check that **Built-in only** isn't selected and that the sound is switched on. It may also be waiting for a track that suits its key or tempo |
 | A sample plays the wrong role | Change its **Type** in your library |
 | "This browser is out of storage" | Those sounds work until you close the page. Remove some others to make room |
-| "couldn't be loaded. Check your connection." | A sound file didn't arrive. Check that the server is still running |
+| "couldn't be loaded. Check your connection." | A sound file didn't arrive. Check your connection or, for your own copy, that the server is still running |
 | A track sounds different from when a friend sent it | One of you has added, shaped, swapped or switched off sounds, or has a different variation setting |
 
 There is no button to save a track as an audio file. To keep a recording, capture your computer's sound with a program such as Audacity while it plays.

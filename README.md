@@ -4,7 +4,7 @@ A late-90s trance generator that runs in your browser. Press play and it writes 
 
 ![The player partway through the anthem of a six-minute euphoric track](docs/player.png)
 
-**[Read the guide](GUIDE.md)** for everything it can do and how to do it.
+**[Play it now](https://d3isui.github.io/trance-generator/)**, or **[read the guide](GUIDE.md)** for everything it can do.
 
 ## What it does
 
@@ -17,9 +17,9 @@ A late-90s trance generator that runs in your browser. Press play and it writes 
 
 Your samples stay in your browser and are never uploaded.
 
-## Run it
+## Run it yourself
 
-The page loads its sounds as separate files, so it needs a small local web server. Python has one built in:
+The easiest way is the [live version](https://d3isui.github.io/trance-generator/). To run your own copy, you need a small local web server, because the page loads its sounds as separate files. Python has one built in:
 
 ```sh
 git clone https://github.com/d3isui/trance-generator.git
